@@ -1,60 +1,42 @@
-<!-- Project cover -->
-<p align="center">
-  <img src="./project-cover.svg" alt="Snake Game cover" width="100%" />
-</p>
+# Snake for DOS
 
-> **8088 Assembly** — A classic snake game written for the 8088/x86 assembly environment.
+![Snake title screen with orange text and an orange border on a black background](project-cover.svg)
 
-## Project snapshot
+I built this Snake game for my Computer Organization and Assembly Language (COAL) course. It runs in DOS text mode and is written in 16-bit x86 assembly.
 
-- Random fruit placement, growing gameplay, and collision-based game-over rules.
-- Includes a root-level <a href="./project-cover.svg">project-cover.svg</a>, a scalable project cover graphic for this repository.
+## Build and run
 
----
+You need [DOSBox](https://www.dosbox.com/) and a **DOS build of [NASM](https://www.nasm.us/)**. The commands below run the assembler inside DOSBox.
 
-<!DOCTYPE html>
-<html lang="en">
-<body>
-    <div>
-        <h1>Snake Game in Assembly 8088 Architecture</h1>
+1. Download or clone this repository. This example uses `S:\Snake-Game` for the folder containing `Game.asm` and `S:\NASM` for the folder containing `nasm.exe`.
+2. Open DOSBox. On the original setup, launch `S:\NASM\DOSBox-0.74-3\DOSBox.exe`.
+3. Enter these commands at the DOSBox prompt. Change the two Windows paths if your folders are elsewhere.
 
-  <h2>Features</h2>
-        <ul>
-            <li>Simple and intuitive gameplay</li>
-            <li>Fruits randomly generated on the screen</li>
-            <li>Snake grows longer each time it consumes a fruit</li>
-            <li>Game over when the snake collides with itself or the screen boundary</li>
-        </ul>
-      <h2>Requirements</h2>
-        <ul>
-            <li>An emulator or hardware compatible with the 8088 architecture</li>
-            <li>An assembler compatible with 8088 assembly language (such as NASM)</li>
-        </ul>
-        <h2>How to Run</h2>
-        <ol>
-            <li>Clone or download the repository to your local machine.</li>
-            <li>Assemble the source code using the appropriate assembler.</li>
-            <li>Run the assembled binary file on an 8088 emulator or hardware.</li>
-        </ol>
-        <h2>Controls</h2>
-        <ul>
-            <li>Use arrow keys to control the movement of the snake:
-                <ul>
-                    <li>Up arrow: Move snake up</li>
-                    <li>Down arrow: Move snake down</li>
-                    <li>Left arrow: Move snake left</li>
-                    <li>Right arrow: Move snake right</li>
-                </ul>
-            </li>
-        </ul>
-        <h2>Gameplay</h2>
-        <ul>
-            <li>The snake starts with a length of one.</li>
-            <li>As the snake consumes fruits, it grows longer.</li>
-            <li>Avoid colliding with the snake's own body or the screen boundary.</li>
-            <li>The game ends when the snake collides with itself or the screen boundary.</li>
-        </ul>
-    </div>
-</body>
+```dos
+mount c "S:\Snake-Game"
+mount d "S:\NASM"
+c:
+d:\nasm.exe -f bin Game.asm -o GAME.COM
+GAME.COM
+```
 
-</html>
+NASM creates `GAME.COM` in the project folder. After editing `Game.asm`, run the last two commands again. To replay without rebuilding, type `GAME.COM` from the same DOSBox prompt.
+
+## How to play
+
+Press **Space** to start. The snake moves right. Guide the `+` head to the orange diamond and avoid the walls and your own tail. Each diamond adds one point and one `*` segment. The snake speeds up every five points until it reaches its speed limit.
+
+| Key | Action |
+| --- | --- |
+| 1, 2, 3 | Select Slow, Normal, or Fast before starting a round |
+| Arrow keys or WASD | Steer |
+| Space or Enter | Start, pause, resume, or retry |
+| P | Pause or resume during play |
+| R | Return to the start screen |
+| Esc | Quit to DOS |
+
+Fill all 1,560 cells to win with 1,556 points. Your best score lasts until you quit.
+
+## License
+
+[MIT](LICENSE)
